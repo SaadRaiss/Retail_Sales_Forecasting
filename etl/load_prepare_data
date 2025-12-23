@@ -1,5 +1,4 @@
 import pandas as pd
-import matplotlib.pyplot as plt
 import os
 
 # Chargement du CSV
@@ -49,13 +48,4 @@ df.to_csv(
 )
 
 print("Données préparées exportées avec succès.")
-# Visualisation simple
-plt.figure(figsize=(10, 6))
-df.groupby(df["InvoiceDate"].dt.date)["total_amount"].sum().plot()
-plt.title("Total des ventes quotidiennes")
-plt.xlabel("Date")
-plt.ylabel("Montant total des ventes")
-plt.grid()
-plt.show()
-
 
