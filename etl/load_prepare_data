@@ -1,0 +1,61 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import os
+
+# Chargement du CSV
+df = pd.read_csv(
+    "data/raw/online_retail.csv",
+    encoding="ISO-8859-1"
+)
+
+print(df.head())
+print(df.info())
+
+# Nettoyage minimal
+df = df.dropna(subset=["InvoiceDate", "StockCode"])
+df = df[df["UnitPrice"] > 0]
+df = df[df["Quantity"] != 0]
+
+# Typage
+df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
+df["Quantity"] = df["Quantity"].astype(int)
+df["UnitPrice"] = df["UnitPrice"].astype(float)
+
+# Clés DW
+df["date_id"] = df["InvoiceDate"].dt.strftime("%Y%m%d").astype(int)
+df["product_id"] = df["StockCode"].astype(str)
+df["total_amount"] = df["Quantity"] * df["UnitPrice"]
+
+# Vérifications
+print("Nombre total de lignes :", len(df))
+print("\nValeurs manquantes par colonne :")
+print(df.isna().sum())
+
+print("\nStatistiques descriptives :")
+print(df["Quantity"].describe())
+print(df["UnitPrice"].describe())
+
+print("\nPlage de dates :")
+print(df["InvoiceDate"].min(), "→", df["InvoiceDate"].max())
+
+print("\nTop pays :")
+print(df["Country"].value_counts().head(10))
+
+# Export staging
+os.makedirs("data/staging", exist_ok=True)
+df.to_csv(
+    "data/staging/online_retail_prepared.csv",
+    index=False
+)
+
+print("Données préparées exportées avec succès.")
+# Visualisation simple
+plt.figure(figsize=(10, 6))
+df.groupby(df["InvoiceDate"].dt.date)["total_amount"].sum().plot()
+plt.title("Total des ventes quotidiennes")
+plt.xlabel("Date")
+plt.ylabel("Montant total des ventes")
+plt.grid()
+plt.show()
+
+
