@@ -1,0 +1,13 @@
+# Data files
+*.csv
+*.xlsx
+*.xls
+*.json
+*.parquet
+*.db
+*.sqlite
+
+# Data directories
+/data/
+/datasets/
+/raw_data/
