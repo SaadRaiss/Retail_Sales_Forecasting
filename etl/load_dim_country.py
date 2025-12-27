@@ -1,6 +1,11 @@
 import pandas as pd
 from sqlalchemy import create_engine
 import psycopg2
+import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # ============================================================
 # 1️⃣ Chargement des données STAGING
@@ -38,11 +43,11 @@ print("Nombre de pays distincts :", len(dim_country))
 # ============================================================
 
 conn = psycopg2.connect(
-    dbname="retail_dw",
-    user="postgres",
-    password="postgres123",  # ASCII ONLY
-    host="localhost",
-    port="5432"
+    dbname=os.getenv("DB_NAME"),
+    user=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
+    host=os.getenv("DB_HOST"),
+    port=os.getenv("DB_PORT")
 )
 
 engine = create_engine(
