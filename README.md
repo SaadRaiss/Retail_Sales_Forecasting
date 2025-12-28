@@ -134,7 +134,7 @@ Voir `requirements.txt` pour la liste complète.
 
 ## 📄 License
 
-À spécifier
+MIT license
 
 ## 👤 Auteur
 
