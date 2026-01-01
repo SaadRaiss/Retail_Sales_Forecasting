@@ -60,7 +60,7 @@ future_df["ca_forecast"] = model.predict(
 # ============================================================
 
 future_df.to_csv(
-    "data/regression/ca_forecast_6_months.csv",
+    "data/forecast/ca_forecast_6_months.csv",
     index=False
 )
 

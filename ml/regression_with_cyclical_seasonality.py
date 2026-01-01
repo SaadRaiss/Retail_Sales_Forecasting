@@ -58,10 +58,12 @@ y_pred_test = model.predict(X_test)
 
 mae = mean_absolute_error(y_test, y_pred_test)
 rmse = np.sqrt(mean_squared_error(y_test, y_pred_test))
+mape = np.mean(np.abs((y_test - y_pred_test) / y_test)) * 100
 
 print("=== Performance modèle (régression + sin/cos) ===")
 print(f"MAE  : {mae:,.0f}")
 print(f"RMSE : {rmse:,.0f}")
+print(f"MAPE : {mape:.2f}%")
 
 print("\nCoefficients :")
 print(f"t         : {model.coef_[0]:,.2f}")
