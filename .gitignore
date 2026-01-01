@@ -7,8 +7,7 @@
 *.db
 *.sqlite
 
-# Data directories
-/data/
+# Data directories (except structure)
 /datasets/
 /raw_data/
 
@@ -40,6 +39,13 @@ htmlcov/
 .ipynb_checkpoints/
 *.ipynb_checkpoints
 
+# Streamlit
+.streamlit/
+.streamlit/secrets.toml
+
+# Docker
+.dockerignore
+
 # OS
 .DS_Store
 Thumbs.db
@@ -48,6 +54,10 @@ desktop.ini
 # Logs
 *.log
 logs/
+
+# Environment
+.env
+!.env.example
 
 # Environment variables
 .env
